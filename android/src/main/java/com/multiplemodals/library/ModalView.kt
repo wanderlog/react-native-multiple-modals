@@ -42,14 +42,32 @@ class ModalView(private val reactContext: ThemedReactContext,
 
     override fun onInterceptTouchEvent(ev: MotionEvent): Boolean {
         jSTouchDispatcher.handleTouchEvent(ev, eventDispatcher)
-        jSPointerDispatcher?.handleMotionEvent(ev, eventDispatcher, false)
+
+        // We patched this for compatibility with React Native 0.71 by
+        // removing the 3rd parameter. If we upgrade to React Native 0.72+,
+        // you can remove this patch.
+        //
+        // React Native 0.72+ - 3 parameters
+        // https://github.com/facebook/react-native/blob/v0.72.17/packages/react-native/ReactAndroid/src/main/java/com/facebook/react/uimanager/JSPointerDispatcher.java#L203
+        // React Native 0.71 and earlier - 2 parameters
+        // https://github.com/facebook/react-native/blob/v0.71.19/ReactAndroid/src/main/java/com/facebook/react/uimanager/JSPointerDispatcher.java#L199
+        jSPointerDispatcher?.handleMotionEvent(ev, eventDispatcher)
         return super.onInterceptTouchEvent(ev)
     }
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(ev: MotionEvent): Boolean {
         jSTouchDispatcher.handleTouchEvent(ev, eventDispatcher)
-        jSPointerDispatcher?.handleMotionEvent(ev, eventDispatcher, false)
+
+        // We patched this for compatibility with React Native 0.71 by
+        // removing the 3rd parameter. If we upgrade to React Native 0.72+,
+        // you can remove this patch.
+        //
+        // React Native 0.72+ - 3 parameters
+        // https://github.com/facebook/react-native/blob/v0.72.17/packages/react-native/ReactAndroid/src/main/java/com/facebook/react/uimanager/JSPointerDispatcher.java#L203
+        // React Native 0.71 and earlier - 2 parameters
+        // https://github.com/facebook/react-native/blob/v0.71.19/ReactAndroid/src/main/java/com/facebook/react/uimanager/JSPointerDispatcher.java#L199
+        jSPointerDispatcher?.handleMotionEvent(ev, eventDispatcher)
         super.onTouchEvent(ev)
         return true
     }

@@ -19,7 +19,8 @@ import com.multiplemodals.events.PressBackEvent
 import com.multiplemodals.library.ModalDialog
 import com.multiplemodals.library.ModalView
 import com.multiplemodals.library.OnSizeComputedListener
-import com.facebook.yoga.annotations.DoNotStrip
+// See comment below about @DoNotStrip for why we commented this out
+// import com.facebook.yoga.annotations.DoNotStrip
 
 class RNTModalView(context: Context): ViewGroup(context), LifecycleEventListener {
     companion object {
@@ -28,7 +29,10 @@ class RNTModalView(context: Context): ViewGroup(context), LifecycleEventListener
         const val STATUS_BAR_DARK_ICONS_STYLE = "dark-content"
 
         @JvmStatic
-        @DoNotStrip
+        // We commented @DoNotStrip because React Native 0.71 doesn't include
+        // Facebook Yoga annotations by default. We can likely add it back after
+        // upgrading React Native
+        // @DoNotStrip
         private fun getScreenDisplayMetricsWithoutInsets(): Long {
             val displayMetrics = DisplayMetricsHolder.getScreenDisplayMetrics()
             val widthPx = displayMetrics.widthPixels.toFloat()
